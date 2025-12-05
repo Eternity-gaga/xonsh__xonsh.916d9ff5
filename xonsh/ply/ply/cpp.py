@@ -210,10 +210,6 @@ class Preprocessor(object):
     def tokenize(self,text):
         tokens = []
         self.lexer.input(text)
-        while True:
-            tok = self.lexer.token()
-            if not tok: break
-            tokens.append(tok)
         return tokens
 
     # ---------------------------------------------------------------------
