@@ -3016,11 +3016,11 @@ class ParserReflect(object):
                     name = m.group(1)
                     prev = counthash.get(name)
                     if not prev:
-                        counthash[name] = linen
-                    else:
                         filename = inspect.getsourcefile(module)
                         self.log.warning('%s:%d: Function %s redefined. Previously defined on line %d',
                                          filename, linen, name, prev)
+                    else:
+                        counthash[name] = linen
 
     # Get the start symbol
     def get_start(self):
