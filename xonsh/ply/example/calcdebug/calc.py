@@ -105,8 +105,9 @@ def p_expression_name(p):
 
 
 def p_error(p):
+    """TODO: Implement this function"""
     if p:
-        print("Syntax error at '%s'" % p.value)
+        print("Syntax error at token", p.type, "with value", p.value, "at line", p.lineno)
     else:
         print("Syntax error at EOF")
 

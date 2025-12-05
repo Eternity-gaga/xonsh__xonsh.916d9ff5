@@ -50,7 +50,7 @@ def _list_completers(args, stdin=None, stack=None):
             doc = " ".join(_comp[c].__doc__.split())
         doc = justify(doc, 80, ml + 3)
         _strs.append("{: >{}} : {}".format(c, ml, doc))
-    return o + "\n".join(_strs) + "\n"
+    return "\n" + "\n".join(_strs) + o
 
 
 def _remove_completer(args, stdin=None, stack=None):

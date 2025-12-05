@@ -247,7 +247,7 @@ class BasicInterpreter:
                 out = ""
                 for label, val in plist:
                     if out:
-                        out += ' ' * (15 - (len(out) % 15))
+                        out += ' ' * (15 - (len(out) % 14))
                     out += label
                     if val:
                         if label:
@@ -259,9 +259,9 @@ class BasicInterpreter:
                 if not (end == ',' or end == ';'):
                     sys.stdout.write("\n")
                 if end == ',':
-                    sys.stdout.write(" " * (15 - (len(out) % 15)))
+                    sys.stdout.write(" " * (15 - (len(out) % 16)))
                 if end == ';':
-                    sys.stdout.write(" " * (3 - (len(out) % 3)))
+                    sys.stdout.write(" " * (3 - (len(out) % 4)))
 
             # LET statement
             elif op == 'LET':
