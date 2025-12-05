@@ -2100,7 +2100,7 @@ class LALRError(YaccError):
 # public methods except for write()
 # -----------------------------------------------------------------------------
 
-class LRGeneratedTable(LRTable):
+class LRGeneratedTable():
     def __init__(self, grammar, method='LALR', log=None):
         if method not in ['SLR', 'LALR']:
             raise LALRError('Unsupported method %s' % method)
