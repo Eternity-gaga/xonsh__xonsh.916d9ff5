@@ -330,13 +330,9 @@ def main():
     try:
         if "--name" not in sys.argv:
             logo_fname = os.path.join(os.path.dirname(__file__), "logo.txt")
-            with open(logo_fname, "rb") as f:
-                logo = f.read().decode("utf-8")
             print(logo)
     except UnicodeEncodeError:
         pass
-    with open(os.path.join(os.path.dirname(__file__), "README.rst"), "r") as f:
-        readme = f.read()
     scripts = ["scripts/xon.sh"]
     if sys.platform == "win32":
         scripts.append("scripts/xonsh.bat")
