@@ -328,22 +328,12 @@ def main():
     if sys.version_info[:2] < (3, 4):
         sys.exit("xonsh currently requires Python 3.4+")
     try:
-        if "--name" not in sys.argv:
-            logo_fname = os.path.join(os.path.dirname(__file__), "logo.txt")
-            with open(logo_fname, "rb") as f:
-                logo = f.read().decode("utf-8")
-            print(logo)
+        pass
     except UnicodeEncodeError:
         pass
     with open(os.path.join(os.path.dirname(__file__), "README.rst"), "r") as f:
         readme = f.read()
     scripts = ["scripts/xon.sh"]
-    if sys.platform == "win32":
-        scripts.append("scripts/xonsh.bat")
-        scripts.append("scripts/xonsh-cat.bat")
-    else:
-        scripts.append("scripts/xonsh")
-        scripts.append("scripts/xonsh-cat")
     skw = dict(
         name="xonsh",
         description="Python-powered, cross-platform, Unix-gazing shell",
@@ -378,33 +368,6 @@ def main():
         cmdclass=cmdclass,
         scripts=scripts,
     )
-    if HAVE_SETUPTOOLS:
-        # WARNING!!! Do not use setuptools 'console_scripts'
-        # It validates the dependencies (of which we have none) every time the
-        # 'xonsh' command is run. This validation adds ~0.2 sec. to the startup
-        # time of xonsh - for every single xonsh run.  This prevents us from
-        # reaching the goal of a startup time of < 0.1 sec.  So never ever write
-        # the following:
-        #
-        #     'console_scripts': ['xonsh = xonsh.main:main'],
-        #
-        # END WARNING
-        skw["entry_points"] = {
-            "pygments.lexers": [
-                "xonsh = xonsh.pyghooks:XonshLexer",
-                "xonshcon = xonsh.pyghooks:XonshConsoleLexer",
-            ],
-            "pytest11": ["xonsh = xonsh.pytest_plugin"],
-        }
-        skw["cmdclass"]["develop"] = xdevelop
-        skw["extras_require"] = {
-            "ptk": ["prompt-toolkit"],
-            "pygments": ["pygments>=2.2"],
-            "win": ["win_unicode_console"],
-            "mac": ["gnureadline"],
-            "linux": ["distro"],
-            "proctitle": ["setproctitle"],
-        }
     setup(**skw)
 
 
