@@ -13,7 +13,7 @@ import collections.abc as cabc
 __version__ = "0.1.3"
 
 
-class LazyObject(object):
+class LazyObject():
     def __init__(self, load, ctx, name):
         """Lazily loads an object via the load function the first time an
         attribute is accessed. Once loaded it will replace itself in the
